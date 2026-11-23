@@ -1,31 +1,47 @@
 #include <iostream>
-#include <stdexcept>
 #include "IntArray.h"
 
+
+void checkEx1_Ex2_Ex3(){
+    std::cout << "Ex1" << "\n";
+    IntArray a(3);
+    a.set(0, 23);
+    a.set(1, 32);
+    a.set(2,45);
+    a.Print();
+//-------------------
+    std::cout << "Ex2" << "\n";
+    IntArray b = a;
+    b.set(1, 50);
+    std::cout << "massive a" << "\n";
+    a.Print();
+    std::cout << "massive b" << "\n";
+    b.Print();
+//---------------------------
+    std::cout << "Ex3" << "\n";
+    a.push_back(99);
+    std::cout << "after push_back" << "\n";
+    a.Print();
+}
+
+void Check_Ex4() {
+    std::cout << "Ex4" << "\n";
+    IntArray a(3);
+    a.set(0, 23);
+    a.set(1, 32);
+    a.set(2,45);
+
+    IntArray b(3);
+    b.set(0, 45);
+    b.set(1, 56);
+    b.set(2, 67);
+
+    a.add(b);
+    a.Print();
+}
+
+
 int main() {
-    IntArray arr(5);
-
-    try {
-        std::cout << "Try index 10 (size 5)\n";
-        arr.set(10, 42);
-    } 
-    catch (const std::out_of_range& e) {
-        std::cout << "std::out_of_range: " << e.what() << "\n\n";
-    }
-
-    try {
-        std::cout << "Try value 200 (-100;100)\n";
-        arr.set(0, 200);
-    } 
-    catch (const std::invalid_argument& e) {
-        std::cout << "std::invalid_argument: " << e.what() << "\n\n";
-    }
-
-    try {
-        std::cout << "Try huge array\n";
-        IntArray huge(2000000000); 
-    } 
-    catch (const std::bad_alloc& e) {
-        std::cout << "std::bad_alloc: " << e.what();
-    }
+    checkEx1_Ex2_Ex3();
+    Check_Ex4();
 }
