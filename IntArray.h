@@ -1,4 +1,5 @@
 #pragma once
+#include <iostream>
 
 class IntArray {
 private:
@@ -6,23 +7,24 @@ private:
     int size;
 
 public:
-    explicit IntArray(int size);
+    void Print();
+
+    IntArray(int size);
 
     ~IntArray();
 
-    IntArray(const IntArray& other);
-
-    void print() const;
-
     void set(int index, int value);
 
-    int get(int index) const;
+    int get(int index);
 
-    int getSize() const;
+    IntArray(const IntArray& other);
 
     void push_back(int value);
 
-    void add(const IntArray& other);
+    int getSize() const;
 
+    void add(const IntArray& other);
+    
     void sub(const IntArray& other);
+
 };
