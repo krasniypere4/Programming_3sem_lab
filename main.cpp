@@ -29,14 +29,14 @@ void Check_Ex4() {
 //Задание 4
     std::cout << "Ex4" << "\n";
     IntArray a(3);
-    a.set(0, 23);
-    a.set(1, 32);
-    a.set(2,45);
+    a.set(0, 19);
+    a.set(1, 28);
+    a.set(2, 37);
 
     IntArray b(3);
-    b.set(0, 45);
-    b.set(1, 56);
-    b.set(2, 67);
+    b.set(0, 41);
+    b.set(1, 52);
+    b.set(2, 63);
 
     a.add(b);
     a.Print();
