@@ -47,8 +47,3 @@ int main() {
     checkEx1_Ex2_Ex3();
     Check_Ex4();
 }
-
-int main() {
-    checkEx1_Ex2_Ex3();
-    Check_Ex4();
-}
