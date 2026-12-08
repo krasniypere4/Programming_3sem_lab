@@ -9,20 +9,20 @@ void checkEx1_Ex2_Ex3(){
     a.set(0, 23);
     a.set(1, 32);
     a.set(2,45);
-    a.Print();
+    a.print();
 //Задание 2
     std::cout << "Ex2" << "\n";
     IntArray b = a;
     b.set(1, 50);
     std::cout << "massive a" << "\n";
-    a.Print();
+    a.print();
     std::cout << "massive b" << "\n";
-    b.Print();
+    b.print();
 //Задание 3
     std::cout << "Ex3" << "\n";
     a.push_back(99);
     std::cout << "after push_back" << "\n";
-    a.Print();
+    a.print();
 }
 
 void Check_Ex4() {
@@ -39,7 +39,7 @@ void Check_Ex4() {
     b.set(2, 63);
 
     a.add(b);
-    a.Print();
+    a.print();
 }
 
 
