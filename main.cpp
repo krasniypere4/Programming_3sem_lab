@@ -11,15 +11,15 @@ void checkEx1_Ex2_Ex3(){
     a.set(2,45);
     a.print();
 //Задание 2
-    std::cout << "Ex2" << "\n";
+    std::cout << "\n" << "Ex2" << "\n";
     IntArray b = a;
     b.set(1, 50);
     std::cout << "massive a" << "\n";
     a.print();
-    std::cout << "massive b" << "\n";
+    std::cout << "\n" << "massive b" << "\n";
     b.print();
 //Задание 3
-    std::cout << "Ex3" << "\n";
+    std::cout << "\n" << "Ex3" << "\n";
     a.push_back(99);
     std::cout << "after push_back" << "\n";
     a.print();
@@ -27,7 +27,7 @@ void checkEx1_Ex2_Ex3(){
 
 void Check_Ex4() {
 //Задание 4
-    std::cout << "Ex4" << "\n";
+    std::cout << "\n" << "Ex4" << "\n";
     IntArray a(3);
     a.set(0, 19);
     a.set(1, 28);
@@ -42,6 +42,11 @@ void Check_Ex4() {
     a.print();
 }
 
+
+int main() {
+    checkEx1_Ex2_Ex3();
+    Check_Ex4();
+}
 
 int main() {
     checkEx1_Ex2_Ex3();
