@@ -7,7 +7,7 @@ private:
     int size;
 
 public:
-    void Print();
+    void print() const;
 
     IntArray(int size);
 
@@ -15,7 +15,7 @@ public:
 
     void set(int index, int value);
 
-    int get(int index);
+    int get(int index) const;
 
     IntArray(const IntArray& other);
 
