@@ -1,11 +1,18 @@
-CXX      := g++
-CXXFLAGS := -std=c++17 -Wall -Wextra
-TARGET   := app
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -g
 
-$(TARGET): main.cpp DynamicArray.h
-	$(CXX) $(CXXFLAGS) main.cpp -o $(TARGET)
+TARGET = exe
+SOURCES = main.cpp
+
+all: $(TARGET)
+
+$(TARGET): $(SOURCES) DynamicArray.h
+	$(CXX) $(CXXFLAGS) $(SOURCES) -o $(TARGET)
+
+run: $(TARGET)
+	./$(TARGET)
 
 clean:
-	rm -f $(TARGET) $(TARGET).exe
+	rm -f $(TARGET)
 
-.PHONY: clean
+.PHONY: all run clean
