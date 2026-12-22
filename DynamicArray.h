@@ -3,7 +3,7 @@
 #include <stdexcept>
 #include <type_traits>
 #include <cmath>
-#include <typeinfo>    
+#include <typeinfo>
 
 template <typename T>
 class DynamicArray {
@@ -26,16 +26,13 @@ public:
     DynamicArray(const DynamicArray& other) {
         size = other.size;
         data = new T[size]();
-        for (int i = 0; i < size; i++) {
-            data[i] = other.data[i];
-        }
+        for (int i = 0; i < size; i++) data[i] = other.data[i];
     }
 
     void set(int index, const T& value) {
         if (index < 0 || index >= size) throw std::out_of_range("Index out");
-        
         if constexpr (std::is_integral_v<T>) {
-            if (value > 100 || value < -100) throw std::invalid_argument("Value out range [-100, 100]");
+            if (value > 100 || value < -100) throw std::invalid_argument("Out of range [-100, 100]");
         }
         data[index] = value;
     }
@@ -45,13 +42,11 @@ public:
         return data[index];
     }
 
-    int getSize() const { 
-        return size;
-    }
+    int getSize() const { return size; }
 
     void push_back(const T& value) {
         if constexpr (std::is_integral_v<T>) {
-            if (value > 100 || value < -100) throw std::invalid_argument("Value out range");
+            if (value > 100 || value < -100) throw std::invalid_argument("Out of range");
         }
         T* newData = new T[size + 1]();
         for (int i = 0; i < size; i++) newData[i] = data[i];
@@ -86,8 +81,7 @@ public:
     }
 
     double distance(const DynamicArray& other) const {
-        if (size != other.size) throw std::invalid_argument("Sizes not equal");
-        
+        if (size != other.size) throw std::invalid_argument("Sizes must equal");
         if constexpr (!std::is_arithmetic_v<T>) {
             throw std::bad_typeid();
         } else {
@@ -101,9 +95,98 @@ public:
     }
 
     friend std::ostream& operator<<(std::ostream& os, const DynamicArray<T>& arr) {
-        for (int i = 0; i < arr.size; i++) {
-            os << arr.data[i] << " ";
-        }
+        os << "[ ";
+        for (int i = 0; i < arr.size; i++) os << arr.data[i] << " ";
+        os << "]";
         return os;
+    }
+
+
+    class Proxy {
+    private:
+        DynamicArray& arr;
+        int index;
+    public:
+        Proxy(DynamicArray& a, int i) : arr(a), index(i) {}
+        
+        Proxy& operator=(const T& value) {
+            arr.set(index, value); 
+            return *this;
+        }
+        
+        operator T() const {
+            return arr.get(index);
+        }
+    };
+
+    Proxy operator[](int index) {
+        if (index < 0 || index >= size) throw std::out_of_range("Index out");
+        return Proxy(*this, index);
+    }
+
+    T operator[](int index) const {
+        return get(index);
+    }
+
+    bool operator==(const DynamicArray& other) const {
+        if (size != other.size) return false;
+        for (int i = 0; i < size; i++) {
+            if (data[i] != other.data[i]) return false;
+        }
+        return true;
+    }
+
+    bool operator!=(const DynamicArray& other) const {
+        return !(*this == other);
+    }
+
+    DynamicArray& operator+=(const DynamicArray& other) {
+        add(other);
+        return *this;
+    }
+
+    DynamicArray& operator-=(const DynamicArray& other) {
+        sub(other);
+        return *this;
+    }
+
+    DynamicArray& operator+=(const T& scalar) {
+        for (int i = 0; i < size; i++) {
+            T result = data[i] + scalar;
+            if constexpr (std::is_integral_v<T>) {
+                if (result > 100) result = 100;
+                if (result < -100) result = -100;
+            }
+            data[i] = result;
+        }
+        return *this;
+    }
+
+    DynamicArray& operator-=(const T& scalar) {
+        for (int i = 0; i < size; i++) {
+            T result = data[i] - scalar;
+            if constexpr (std::is_integral_v<T>) {
+                if (result > 100) result = 100;
+                if (result < -100) result = -100;
+            }
+            data[i] = result;
+        }
+        return *this;
+    }
+
+    T* begin() { 
+        return data; 
+    }
+
+    T* end() { 
+        return data + size; 
+    }
+
+    const T* begin() const { 
+        return data; 
+    }
+
+    const T* end() const { 
+        return data + size; 
     }
 };
