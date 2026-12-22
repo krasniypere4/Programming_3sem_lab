@@ -1,18 +1,15 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -g
+CXXFLAGS = -std=c++17 -Wall -Wextra -Iinclude
+ASAN_FLAGS = -fsanitize=address -g
+SRC = main.cpp
+.PHONY: all clean
 
-TARGET = exe
-SOURCES = main.cpp
+all: app app_asan
 
-all: $(TARGET)
+app: $(SRC)
+	$(CXX) $(CXXFLAGS) $(SRC) -o app
 
-$(TARGET): $(SOURCES) DynamicArray.h
-	$(CXX) $(CXXFLAGS) $(SOURCES) -o $(TARGET)
 
-run: $(TARGET)
-	./$(TARGET)
 
 clean:
-	rm -f $(TARGET)
-
-.PHONY: all run clean
+	rm -f app app.exe app_asan app_asan.exe

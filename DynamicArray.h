@@ -4,6 +4,7 @@
 #include <type_traits>
 #include <cmath>
 #include <typeinfo>
+#include <utility>
 
 template <typename T>
 class DynamicArray {
@@ -20,13 +21,45 @@ public:
 
     ~DynamicArray() {
         delete[] data;
-        data = nullptr;
     }
 
     DynamicArray(const DynamicArray& other) {
         size = other.size;
         data = new T[size]();
         for (int i = 0; i < size; i++) data[i] = other.data[i];
+    }
+
+    DynamicArray& operator=(const DynamicArray& other) {
+        if (this == &other) {
+            return *this;
+        }
+
+        delete[] data;
+        size = other.size;
+        data = new T[size]();
+        for (int i = 0; i < size; i++) {
+            data[i] = other.data[i];
+        }
+        return *this;
+    }
+
+    DynamicArray(DynamicArray&& other) noexcept {
+        data = other.data;
+        size = other.size;
+        other.data = nullptr;
+        other.size = 0;
+    }
+
+    DynamicArray& operator=(DynamicArray&& other) noexcept {
+        if (this == &other) {
+            return *this;
+        }
+        delete[] data;
+        data = other.data;
+        size = other.size;
+        other.data = nullptr;
+        other.size = 0;
+        return *this;
     }
 
     void set(int index, const T& value) {
@@ -190,3 +223,4 @@ public:
         return data + size; 
     }
 };
+    

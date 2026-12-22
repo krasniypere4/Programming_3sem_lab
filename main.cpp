@@ -1,65 +1,34 @@
 #include <iostream>
-#include <string>
+#include <utility>
 #include "DynamicArray.h"
 
-int main() {
-    std::cout << "Test 1:operator[]\n";
-    DynamicArray<int> arr1(3);
-    arr1[0] = 10; 
-    arr1[1] = 20;
-    arr1[2] = 30;
-    std::cout << "arr1: " << arr1 << "\n";
-    std::cout << "arr1[1] = " << arr1[1] << "\n";
-
-    try {
-        arr1[0] = 200;
-    } catch (const std::invalid_argument& e) {
-        std::cout << "Error: " << e.what() << "\n";
-    }
-    try {
-        arr1[10] = 5;
-    } catch (const std::out_of_range& e) {
-        std::cout << "Error: " << e.what() << "\n";
-    }
-
-    std::cout << "\nTest 2: ==/!=\n";
-    DynamicArray<int> arr2(3);
-    arr2[0] = 10; arr2[1] = 20; arr2[2] = 30;
-
-    DynamicArray<int> arr3(3);
-    arr3[0] = 10; arr3[1] = 99; arr3[2] = 30;
-
-    std::cout << "arr1 == arr2: " << (arr1 == arr2 ? "true" : "false") << "\n";
-    std::cout << "arr1 == arr3: " << (arr1 == arr3 ? "true" : "false") << "\n";
-    std::cout << "arr1 != arr3: " << (arr1 != arr3 ? "true" : "false") << "\n";
-
-    std::cout << "\nTest 3: +=/-=\n";
-    DynamicArray<int> a(3);
-    a[0] = 10; a[1] = 20; a[2] = 30;
-    DynamicArray<int> b(2);
-    b[0] = 5; b[1] = 10;
-
-    std::cout << "a: " << a << "\n";
-    std::cout << "b: " << b << "\n";
-
-    a += b;
-    std::cout << "a += b: " << a << "\n";
-
-    a -= 5;
-    std::cout << "a -= 5: " << a << "\n";
-
-    std::cout << "\nTest 4: Iterators\n";
-    for (const auto& x : a) {
-        std::cout << x << " ";
-    }
-    std::cout << "\n";
-
-    for (auto& x : a) {
-        x = x * 2;
-    }
-    std::cout << "a after modification: " << a << "\n";
+void processArray(DynamicArray<int> arr) {
+    std::cout << "Inside function, array size: " << arr.getSize() << "\n";
 }
+
 int main() {
-    checkEx1_Ex2_Ex3();
-    Check_Ex4();
+    std::cout << "=== Part 5: Rule of Five Demo ===\n\n";
+
+    DynamicArray<int> arr(3);
+    arr.set(0, 10);
+    arr.set(1, 20);
+    arr.set(2, 30);
+
+    std::cout << "Original arr: " << arr << "\n";
+    std::cout << "Original arr size: " << arr.getSize() << "\n\n";
+
+    std::cout << "--- 1. Copying (expensive) ---\n";
+    DynamicArray<int> copyArr = arr;
+    std::cout << "After copy, original arr size: " << arr.getSize() << "\n"; 
+    
+    std::cout << "\n--- 2. Moving (cheap) ---\n";
+    DynamicArray<int> movedArr = std::move(arr);
+    
+    std::cout << "Moved array (movedArr): " << movedArr << "\n";
+    std::cout << "Moved array size: " << movedArr.getSize() << "\n";
+    std::cout << "Original arr after move, size: " << arr.getSize() << "\n";
+    std::cout << "Original arr after move, data: " << arr << "\n";
+
+    std::cout << "\n--- 3. Passing to function via move ---\n";
+    processArray(std::move(movedArr)); 
 }
